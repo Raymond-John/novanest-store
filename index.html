@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Novanest Store - Your One-Stop Online Shop</title>
+  <meta name="description" content="Novanest Store - Shop the best products at unbeatable prices. Electronics, Fashion, Accessories and more!">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-logo">Novanest<span>Store</span></div>
+    <div class="preloader-spinner"></div>
+    <p class="preloader-text">Loading amazing deals...</p>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-top">
+      <a href="index.html" class="logo">
+        <i class="fas fa-shopping-bag"></i> Novanest<span>Store</span>
+      </a>
+      
+      <form class="search-bar" id="searchForm">
+        <input type="text" placeholder="Search products, brands and categories..." id="searchInput">
+        <button type="submit"><i class="fas fa-search"></i></button>
+      </form>
+      
+      <div class="nav-actions">
+        <a href="user-orders.html" class="nav-action">
+          <i class="fas fa-box"></i>
+          <span>Orders</span>
+        </a>
+        <a href="cart.html" class="nav-action">
+          <i class="fas fa-shopping-cart"></i>
+          <span>Cart</span>
+          <span class="cart-count" style="display: none;">0</span>
+        </a>
+        <a href="login.html" class="nav-action">
+          <i class="fas fa-user"></i>
+          <span>Account</span>
+        </a>
+      </div>
+      
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+    
+    <div class="navbar-bottom">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="products.html"><i class="fas fa-th-large"></i> All Products</a></li>
+        <li><a href="products.html" onclick="localStorage.setItem('selectedCategory', 'electronics')"><i class="fas fa-laptop"></i> Electronics</a></li>
+        <li><a href="products.html" onclick="localStorage.setItem('selectedCategory', 'fashion')"><i class="fas fa-tshirt"></i> Fashion</a></li>
+        <li><a href="products.html" onclick="localStorage.setItem('selectedCategory', 'accessories')"><i class="fas fa-headphones"></i> Accessories</a></li>
+        <li><a href="admin-dashboard.html"><i class="fas fa-cog"></i> Admin</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Slider -->
+  <section class="hero-slider" id="hero-slider">
+    <!-- Slides will be rendered by JavaScript -->
+  </section>
+
+  <!-- Categories Section -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Shop by Category</h2>
+      <a href="products.html" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="categories-grid" id="categories-grid">
+      <!-- Categories will be rendered by JavaScript -->
+    </div>
+  </section>
+
+  <!-- Featured Products Section -->
+  <section class="section" style="background: var(--white);">
+    <div class="section-header">
+      <h2 class="section-title">Featured Products</h2>
+      <a href="products.html" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="products-grid">
+      <!-- Product 1 -->
+      <div class="product-card">
+        <span class="product-badge">Best Seller</span>
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400" alt="Wireless Bluetooth Headphones" loading="lazy">
+          <div class="product-actions">
+            <button class="product-action-btn" onclick="viewProduct(1)" title="View Details">
+              <i class="fas fa-eye"></i>
+            </button>
+            <button class="product-action-btn" onclick="addToCart(1)" title="Add to Cart">
+              <i class="fas fa-shopping-cart"></i>
+            </button>
+          </div>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Wireless Bluetooth Headphones</h3>
+          <div class="product-price">
+            ₦12,999
+            <span class="original">₦18,999</span>
+          </div>
+          <div class="product-rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+            <span>(128)</span>
+          </div>
+          <button class="btn-add-cart" onclick="addToCart(1)">
+            <i class="fas fa-shopping-cart"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <span class="product-badge">New</span>
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400" alt="Smart Watch Pro" loading="lazy">
+          <div class="product-actions">
+            <button class="product-action-btn" onclick="viewProduct(2)" title="View Details">
+              <i class="fas fa-eye"></i>
+            </button>
+            <button class="product-action-btn" onclick="addToCart(2)" title="Add to Cart">
+              <i class="fas fa-shopping-cart"></i>
+            </button>
+          </div>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Smart Watch Pro</h3>
+          <div class="product-price">
+            ₦24,999
+            <span class="original">₦32,999</span>
+          </div>
+          <div class="product-rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <span>(256)</span>
+          </div>
+          <button class="btn-add-cart" onclick="addToCart(2)">
+            <i class="fas fa-shopping-cart"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <span class="product-badge">Sale</span>
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" alt="Men's Casual Sneakers" loading="lazy">
+          <div class="product-actions">
+            <button class="product-action-btn" onclick="viewProduct(3)" title="View Details">
+              <i class="fas fa-eye"></i>
+            </button>
+            <button class="product-action-btn" onclick="addToCart(3)" title="Add to Cart">
+              <i class="fas fa-shopping-cart"></i>
+            </button>
+          </div>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Men's Casual Sneakers</h3>
+          <div class="product-price">
+            ₦8,999
+            <span class="original">₦12,999</span>
+          </div>
+          <div class="product-rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="far fa-star"></i>
+            <span>(89)</span>
+          </div>
+          <button class="btn-add-cart" onclick="addToCart(3)">
+            <i class="fas fa-shopping-cart"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400" alt="Laptop Backpack" loading="lazy">
+          <div class="product-actions">
+            <button class="product-action-btn" onclick="viewProduct(4)" title="View Details">
+              <i class="fas fa-eye"></i>
+            </button>
+            <button class="product-action-btn" onclick="addToCart(4)" title="Add to Cart">
+              <i class="fas fa-shopping-cart"></i>
+            </button>
+          </div>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Laptop Backpack</h3>
+          <div class="product-price">
+            ₦5,999
+            <span class="original">₦7,999</span>
+          </div>
+          <div class="product-rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+            <span>(167)</span>
+          </div>
+          <button class="btn-add-cart" onclick="addToCart(4)">
+            <i class="fas fa-shopping-cart"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card">
+        <span class="product-badge">Hot</span>
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400" alt="4K Webcam" loading="lazy">
+          <div class="product-actions">
+            <button class="product-action-btn" onclick="viewProduct(5)" title="View Details">
+              <i class="fas fa-eye"></i>
+            </button>
+            <button class="product-action-btn" onclick="addToCart(5)" title="Add to Cart">
+              <i class="fas fa-shopping-cart"></i>
+            </button>
+          </div>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">4K Webcam</h3>
+          <div class="product-price">
+            ₦15,999
+            <span class="original">₦21,999</span>
+          </div>
+          <div class="product-rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+            <span>(78)</span>
+          </div>
+          <button class="btn-add-cart" onclick="addToCart(5)">
+            <i class="fas fa-shopping-cart"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="product-card">
+        <span class="product-badge">New</span>
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400" alt="Women's Summer Dress" loading="lazy">
+          <div class="product-actions">
+            <button class="product-action-btn" onclick="viewProduct(6)" title="View Details">
+              <i class="fas fa-eye"></i>
+            </button>
+            <button class="product-action-btn" onclick="addToCart(6)" title="Add to Cart">
+              <i class="fas fa-shopping-cart"></i>
+            </button>
+          </div>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Women's Summer Dress</h3>
+          <div class="product-price">
+            ₦6,999
+            <span class="original">₦9,999</span>
+          </div>
+          <div class="product-rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <span>(134)</span>
+          </div>
+          <button class="btn-add-cart" onclick="addToCart(6)">
+            <i class="fas fa-shopping-cart"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 7 -->
+      <div class="product-card">
+        <span class="product-badge">Best Seller</span>
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1609592424308-646c4b0953eb?w=400" alt="Portable Power Bank" loading="lazy">
+          <div class="product-actions">
+            <button class="product-action-btn" onclick="viewProduct(7)" title="View Details">
+              <i class="fas fa-eye"></i>
+            </button>
+            <button class="product-action-btn" onclick="addToCart(7)" title="Add to Cart">
+              <i class="fas fa-shopping-cart"></i>
+            </button>
+          </div>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Portable Power Bank 20000mAh</h3>
+          <div class="product-price">
+            ₦7,999
+            <span class="original">₦10,999</span>
+          </div>
+          <div class="product-rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+            <span>(312)</span>
+          </div>
+          <button class="btn-add-cart" onclick="addToCart(7)">
+            <i class="fas fa-shopping-cart"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Product 8 -->
+      <div class="product-card">
+        <div class="product-image">
+          <img src="https://images.unsplash.com/photo-1627123424574-724758594e93?w=400" alt="Leather Wallet" loading="lazy">
+          <div class="product-actions">
+            <button class="product-action-btn" onclick="viewProduct(8)" title="View Details">
+              <i class="fas fa-eye"></i>
+            </button>
+            <button class="product-action-btn" onclick="addToCart(8)" title="Add to Cart">
+              <i class="fas fa-shopping-cart"></i>
+            </button>
+          </div>
+        </div>
+        <div class="product-info">
+          <h3 class="product-name">Leather Wallet</h3>
+          <div class="product-price">
+            ₦3,999
+            <span class="original">₦5,499</span>
+          </div>
+          <div class="product-rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+            <span>(95)</span>
+          </div>
+          <button class="btn-add-cart" onclick="addToCart(8)">
+            <i class="fas fa-shopping-cart"></i> Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promotional Banner -->
+  <section class="section">
+    <div style="background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%); border-radius: var(--radius); padding: 60px 40px; text-align: center; color: var(--white);">
+      <h2 style="font-size: 2.5rem; margin-bottom: 15px;">Free Shipping on Orders Over ₦50,000!</h2>
+      <p style="font-size: 1.2rem; margin-bottom: 25px; opacity: 0.9;">Shop now and enjoy free delivery to your doorstep</p>
+      <a href="products.html" class="btn-primary" style="background: var(--white); color: var(--primary-color);">
+        Shop Now <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="section" style="background: var(--white);">
+    <div class="section-header">
+      <h2 class="section-title">Why Choose Novanest Store</h2>
+    </div>
+    <div class="categories-grid">
+      <div class="category-card">
+        <i class="fas fa-shipping-fast" style="color: var(--success-color);"></i>
+        <h3>Fast Delivery</h3>
+        <p style="color: var(--gray); font-size: 0.9rem; margin-top: 10px;">Get your orders delivered within 2-5 business days</p>
+      </div>
+      <div class="category-card">
+        <i class="fas fa-shield-alt" style="color: var(--info-color);"></i>
+        <h3>Secure Payment</h3>
+        <p style="color: var(--gray); font-size: 0.9rem; margin-top: 10px;">100% secure payment with bank transfer</p>
+      </div>
+      <div class="category-card">
+        <i class="fas fa-undo" style="color: var(--accent-color);"></i>
+        <h3>Easy Returns</h3>
+        <p style="color: var(--gray); font-size: 0.9rem; margin-top: 10px;">7-day return policy for all products</p>
+      </div>
+      <div class="category-card">
+        <i class="fas fa-headset" style="color: var(--primary-color);"></i>
+        <h3>24/7 Support</h3>
+        <p style="color: var(--gray); font-size: 0.9rem; margin-top: 10px;">Our team is always here to help you</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-section">
+        <h3>About Novanest Store</h3>
+        <p>Your trusted online shopping destination for quality products at unbeatable prices. We bring the best of electronics, fashion, and accessories right to your doorstep.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">All Products</a></li>
+          <li><a href="cart.html">Shopping Cart</a></li>
+          <li><a href="user-orders.html">My Orders</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Categories</h3>
+        <ul>
+          <li><a href="products.html" onclick="localStorage.setItem('selectedCategory', 'electronics')">Electronics</a></li>
+          <li><a href="products.html" onclick="localStorage.setItem('selectedCategory', 'fashion')">Fashion</a></li>
+          <li><a href="products.html" onclick="localStorage.setItem('selectedCategory', 'accessories')">Accessories</a></li>
+          <li><a href="products.html">View All</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p><i class="fas fa-map-marker-alt"></i> 123 Commerce Street, Lagos, Nigeria</p>
+        <p><i class="fas fa-phone"></i> +234 800 123 4567</p>
+        <p><i class="fas fa-envelope"></i> support@novaneststore.com</p>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2024 Novanest Store. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--primary-color);"></i> for you</p>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-top" id="scrollTop">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - Novanest Store</title>
+  <meta name="description" content="Complete your purchase at Novanest Store">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-logo">Novanest<span>Store</span></div>
+    <div class="preloader-spinner"></div>
+    <p class="preloader-text">Preparing checkout...</p>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-top">
+      <a href="index.html" class="logo">
+        <i class="fas fa-shopping-bag"></i> Novanest<span>Store</span>
+      </a>
+      
+      <form class="search-bar" id="searchForm">
+        <input type="text" placeholder="Search products, brands and categories..." id="searchInput">
+        <button type="submit"><i class="fas fa-search"></i></button>
+      </form>
+      
+      <div class="nav-actions">
+        <a href="user-orders.html" class="nav-action">
+          <i class="fas fa-box"></i>
+          <span>Orders</span>
+        </a>
+        <a href="cart.html" class="nav-action">
+          <i class="fas fa-shopping-cart"></i>
+          <span>Cart</span>
+          <span class="cart-count" style="display: none;">0</span>
+        </a>
+        <a href="login.html" class="nav-action">
+          <i class="fas fa-user"></i>
+          <span>Account</span>
+        </a>
+      </div>
+      
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+    
+    <div class="navbar-bottom">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="products.html"><i class="fas fa-th-large"></i> All Products</a></li>
+        <li><a href="products.html" onclick="localStorage.setItem('selectedCategory', 'electronics')"><i class="fas fa-laptop"></i> Electronics</a></li>
+        <li><a href="products.html" onclick="localStorage.setItem('selectedCategory', 'fashion')"><i class="fas fa-tshirt"></i> Fashion</a></li>
+        <li><a href="products.html" onclick="localStorage.setItem('selectedCategory', 'accessories')"><i class="fas fa-headphones"></i> Accessories</a></li>
+        <li><a href="admin-dashboard.html"><i class="fas fa-cog"></i> Admin</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Breadcrumb -->
+  <div style="background: var(--white); padding: 15px 5%; border-bottom: 1px solid var(--border-color);">
+    <div style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem;">
+      <a href="index.html" style="color: var(--gray);">Home</a>
+      <i class="fas fa-chevron-right" style="color: var(--gray); font-size: 0.7rem;"></i>
+      <a href="cart.html" style="color: var(--gray);">Cart</a>
+      <i class="fas fa-chevron-right" style="color: var(--gray); font-size: 0.7rem;"></i>
+      <span style="color: var(--primary-color);">Checkout</span>
+    </div>
+  </div>
+
+  <!-- Checkout Section -->
+  <section class="checkout-section">
+    <div class="section-header">
+      <h1 class="section-title">Checkout</h1>
+    </div>
+    
+    <div class="checkout-container">
+      <!-- Checkout Form -->
+      <div class="checkout-form">
+        <!-- Shipping Information -->
+        <div style="margin-bottom: 40px;">
+          <h3 style="font-size: 1.2rem; margin-bottom: 20px; color: var(--secondary-color);">
+            <i class="fas fa-truck" style="color: var(--primary-color);"></i> Shipping Information
+          </h3>
+          
+          <div class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" placeholder="Enter your full name" required>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" placeholder="+234 800 000 0000" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="address">Delivery Address *</label>
+            <textarea id="address" rows="3" placeholder="Enter your street address" required></textarea>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="city">City *</label>
+              <input type="text" id="city" placeholder="e.g. Lagos" required>
+            </div>
+            <div class="form-group">
+              <label for="state">State *</label>
+              <select id="state" required>
+                <option value="">Select State</option>
+                <option value="lagos">Lagos</option>
+                <option value="abuja">Abuja</option>
+                <option value="kano">Kano</option>
+                <option value="rivers">Rivers</option>
+                <option value="oyo">Oyo</option>
+                <option value="others">Others</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Payment Method -->
+        <div class="payment-methods">
+          <h3><i class="fas fa-credit-card" style="color: var(--primary-color);"></i> Payment Method</h3>
+          
+          <div class="payment-option selected" onclick="selectPayment(this)">
+            <input type="radio" name="payment" value="bank-transfer" checked>
+            <i class="fas fa-university"></i>
+            <div class="details">
+              <h4>Bank Transfer</h4>
+              <p>Pay directly to our bank account</p>
+            </div>
+          </div>
+          
+          <!-- Bank Transfer Details -->
+          <div class="bank-details" id="bankDetails">
+            <h4>Bank Account Details</h4>
+            <div class="bank-info-row">
+              <span>Account Name:</span>
+              <span>Novanest Store Ltd</span>
+            </div>
+            <div class="bank-info-row">
+              <span>Bank Name:</span>
+              <span>First Bank of Nigeria</span>
+            </div>
+            <div class="bank-info-row">
+              <span>Account Number:</span>
+              <span>0123456789</span>
+            </div>
+            <div class="bank-info-row">
+              <span>Sort Code:</span>
+              <span>011152330</span>
+            </div>
+            <p style="margin-top: 15px; font-size: 0.85rem; color: var(--gray);">
+              <i class="fas fa-info-circle"></i> Please include your order number as payment reference.
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Order Summary -->
+      <div class="order-summary">
+        <h3>Order Summary</h3>
+        
+        <div class="order-items" id="order-summary-items">
+          <!-- Order items will be rendered by JavaScript -->
+        </div>
+        
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="checkout-subtotal">₦0</span>
+        </div>
+        
+        <div class="summary-row">
+          <span>Shipping</span>
+          <span id="checkout-shipping">₦0</span>
+        </div>
+        
+        <div class="summary-row total">
+          <span>Total</span>
+          <span id="checkout-total">₦0</span>
+        </div>
+        
+        <button class="btn-checkout" id="placeOrderBtn">
+          <i class="fas fa-check-circle"></i> Place Order
+        </button>
+        
+        <div style="margin-top: 20px; text-align: center;">
+          <a href="cart.html" style="color: var(--gray); font-size: 0.9rem;">
+            <i class="fas fa-arrow-left"></i> Back to Cart
+          </a>
+        </div>
+        
+        <div style="margin-top: 20px; padding: 15px; background: var(--light-bg); border-radius: var(--radius-sm);">
+          <p style="font-size: 0.85rem; color: var(--gray); text-align: center;">
+            <i class="fas fa-shield-alt" style="color: var(--success-color);"></i> 
+            Your payment information is secure
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-section">
+        <h3>About Novanest Store</h3>
+        <p>Your trusted online shopping destination for quality products at unbeatable prices.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">All Products</a></li>
+          <li><a href="cart.html">Shopping Cart</a></li>
+          <li><a href="user-orders.html">My Orders</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p><i class="fas fa-map-marker-alt"></i> 123 Commerce Street, Lagos, Nigeria</p>
+        <p><i class="fas fa-phone"></i> +234 800 123 4567</p>
+        <p><i class="fas fa-envelope"></i> support@novaneststore.com</p>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2024 Novanest Store. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-top" id="scrollTop">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+  <script>
+    // Payment method selection
+    function selectPayment(element) {
+      document.querySelectorAll('.payment-option').forEach(opt => {
+        opt.classList.remove('selected');
+      });
+      element.classList.add('selected');
+      element.querySelector('input').checked = true;
+    }
+  </script>
+</body>
+</html>

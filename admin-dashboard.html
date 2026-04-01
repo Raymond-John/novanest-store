@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Novanest Store</title>
+  <meta name="description" content="Admin dashboard for managing Novanest Store">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Admin Product Management Styles */
+    .admin-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+      border-bottom: 2px solid var(--border-color);
+    }
+    
+    .admin-tab {
+      padding: 12px 25px;
+      background: none;
+      border: none;
+      color: var(--gray);
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      transition: var(--transition);
+    }
+    
+    .admin-tab:hover {
+      color: var(--primary-color);
+    }
+    
+    .admin-tab.active {
+      color: var(--primary-color);
+    }
+    
+    .admin-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--primary-color);
+      border-radius: 3px 3px 0 0;
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    .add-product-form {
+      background: var(--white);
+      padding: 30px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    
+    .add-product-form h3 {
+      margin-bottom: 25px;
+      color: var(--secondary-color);
+    }
+    
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    
+    .form-grid .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+    
+    .features-input {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    
+    .features-input input {
+      flex: 1;
+    }
+    
+    .features-input button {
+      padding: 12px 20px;
+      background: var(--primary-color);
+      color: var(--white);
+      border-radius: var(--radius-sm);
+    }
+    
+    .features-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    
+    .feature-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      background: var(--light-bg);
+      border-radius: 20px;
+      font-size: 0.85rem;
+    }
+    
+    .feature-tag button {
+      background: none;
+      color: var(--danger-color);
+      padding: 0;
+      font-size: 0.8rem;
+    }
+    
+    .products-table img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+    }
+    
+    .btn-delete {
+      background: var(--danger-color);
+      color: var(--white);
+      padding: 8px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+    }
+    
+    .btn-delete:hover {
+      background: #c82333;
+    }
+    
+    @media (max-width: 768px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-logo">Novanest<span>Store</span></div>
+    <div class="preloader-spinner"></div>
+    <p class="preloader-text">Loading dashboard...</p>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-top">
+      <a href="index.html" class="logo">
+        <i class="fas fa-shopping-bag"></i> Novanest<span>Store</span>
+      </a>
+      
+      <form class="search-bar" id="searchForm">
+        <input type="text" placeholder="Search products, brands and categories..." id="searchInput">
+        <button type="submit"><i class="fas fa-search"></i></button>
+      </form>
+      
+      <div class="nav-actions">
+        <a href="user-orders.html" class="nav-action">
+          <i class="fas fa-box"></i>
+          <span>Orders</span>
+        </a>
+        <a href="cart.html" class="nav-action">
+          <i class="fas fa-shopping-cart"></i>
+          <span>Cart</span>
+          <span class="cart-count" style="display: none;">0</span>
+        </a>
+        <a href="admin-dashboard.html" class="nav-action">
+          <i class="fas fa-user-shield"></i>
+          <span>Admin</span>
+        </a>
+      </div>
+      
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+    
+    <div class="navbar-bottom">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="products.html"><i class="fas fa-th-large"></i> All Products</a></li>
+        <li><a href="admin-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Breadcrumb -->
+  <div style="background: var(--white); padding: 15px 5%; border-bottom: 1px solid var(--border-color);">
+    <div style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem;">
+      <a href="index.html" style="color: var(--gray);">Home</a>
+      <i class="fas fa-chevron-right" style="color: var(--gray); font-size: 0.7rem;"></i>
+      <span style="color: var(--primary-color);">Admin Dashboard</span>
+    </div>
+  </div>
+
+  <!-- Admin Section -->
+  <section class="admin-section">
+    <div class="admin-header">
+      <div>
+        <h1 class="section-title">Admin Dashboard</h1>
+        <p style="color: var(--gray); margin-top: 5px;">Welcome back, <span id="admin-name">Admin</span>!</p>
+      </div>
+      <button class="btn-logout" id="logoutBtn">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+    
+    <!-- Stats Cards -->
+    <div class="admin-stats">
+      <div class="stat-card">
+        <div class="stat-icon orders">
+          <i class="fas fa-shopping-bag"></i>
+        </div>
+        <div class="stat-info">
+          <h3 id="stat-total-orders">0</h3>
+          <p>Total Orders</p>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon revenue">
+          <i class="fas fa-naira-sign"></i>
+        </div>
+        <div class="stat-info">
+          <h3 id="stat-total-revenue">₦0</h3>
+          <p>Total Revenue</p>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon products">
+          <i class="fas fa-box"></i>
+        </div>
+        <div class="stat-info">
+          <h3 id="stat-total-products">0</h3>
+          <p>Total Products</p>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon customers">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="stat-info">
+          <h3 id="stat-completed-orders">0</h3>
+          <p>Completed Orders</p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Admin Tabs -->
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchTab('orders')">
+        <i class="fas fa-list"></i> Orders
+      </button>
+      <button class="admin-tab" onclick="switchTab('products')">
+        <i class="fas fa-box"></i> Products
+      </button>
+      <button class="admin-tab" onclick="switchTab('add-product')">
+        <i class="fas fa-plus"></i> Add Product
+      </button>
+    </div>
+    
+    <!-- Orders Tab -->
+    <div id="orders-tab" class="tab-content active">
+      <div class="admin-orders">
+        <h2><i class="fas fa-list" style="color: var(--primary-color);"></i> All Orders</h2>
+        
+        <div style="overflow-x: auto;">
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Date</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-tbody">
+              <!-- Orders will be rendered by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Products Tab -->
+    <div id="products-tab" class="tab-content">
+      <div class="admin-orders">
+        <h2><i class="fas fa-box" style="color: var(--primary-color);"></i> All Products</h2>
+        
+        <div style="overflow-x: auto;">
+          <table class="orders-table products-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-products-tbody">
+              <!-- Products will be rendered by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Add Product Tab -->
+    <div id="add-product-tab" class="tab-content">
+      <div class="add-product-form">
+        <h3><i class="fas fa-plus-circle" style="color: var(--primary-color);"></i> Add New Product</h3>
+        
+        <form id="addProductForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="productName">Product Name *</label>
+              <input type="text" id="productName" placeholder="Enter product name" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="productCategory">Category *</label>
+              <select id="productCategory" required>
+                <option value="">Select Category</option>
+                <option value="electronics">Electronics</option>
+                <option value="fashion">Fashion</option>
+                <option value="accessories">Accessories</option>
+                <option value="home">Home & Living</option>
+                <option value="sports">Sports</option>
+                <option value="beauty">Beauty</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="productPrice">Price (₦) *</label>
+              <input type="number" id="productPrice" placeholder="e.g. 12999" required min="1">
+            </div>
+            
+            <div class="form-group">
+              <label for="productOriginalPrice">Original Price (₦) <small>(for discount display)</small></label>
+              <input type="number" id="productOriginalPrice" placeholder="e.g. 18999" min="1">
+            </div>
+            
+            <div class="form-group">
+              <label for="productImage">Product Image URL *</label>
+              <input type="url" id="productImage" placeholder="https://example.com/image.jpg" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="productBadge">Badge <small>(optional)</small></label>
+              <select id="productBadge">
+                <option value="">None</option>
+                <option value="New">New</option>
+                <option value="Sale">Sale</option>
+                <option value="Hot">Hot</option>
+                <option value="Best Seller">Best Seller</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="productRating">Rating (1-5)</label>
+              <input type="number" id="productRating" placeholder="e.g. 4.5" min="1" max="5" step="0.1" value="4.5">
+            </div>
+            
+            <div class="form-group">
+              <label for="productReviews">Number of Reviews</label>
+              <input type="number" id="productReviews" placeholder="e.g. 128" min="0" value="0">
+            </div>
+            
+            <div class="form-group full-width">
+              <label for="productDescription">Product Description *</label>
+              <textarea id="productDescription" rows="4" placeholder="Enter detailed product description..." required></textarea>
+            </div>
+            
+            <div class="form-group full-width">
+              <label>Product Features</label>
+              <div class="features-input">
+                <input type="text" id="featureInput" placeholder="Add a feature (e.g. 'Water Resistant')">
+                <button type="button" onclick="addFeature()">
+                  <i class="fas fa-plus"></i> Add
+                </button>
+              </div>
+              <div class="features-list" id="featuresList">
+                <!-- Features will be added here -->
+              </div>
+            </div>
+          </div>
+          
+          <button type="submit" class="btn-primary" style="margin-top: 25px; padding: 15px 40px;">
+            <i class="fas fa-save"></i> Add Product
+          </button>
+        </form>
+      </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+      <div style="background: var(--white); padding: 25px; border-radius: var(--radius); box-shadow: var(--shadow);">
+        <h3 style="margin-bottom: 15px; color: var(--secondary-color);"><i class="fas fa-cog" style="color: var(--primary-color);"></i> Quick Actions</h3>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <a href="products.html" class="btn-primary" style="text-align: center;">
+            <i class="fas fa-eye"></i> View Store
+          </a>
+          <a href="index.html" class="btn-buy-now" style="text-align: center; background: var(--info-color);">
+            <i class="fas fa-home"></i> Go to Homepage
+          </a>
+        </div>
+      </div>
+      
+      <div style="background: var(--white); padding: 25px; border-radius: var(--radius); box-shadow: var(--shadow);">
+        <h3 style="margin-bottom: 15px; color: var(--secondary-color);"><i class="fas fa-info-circle" style="color: var(--info-color);"></i> System Info</h3>
+        <div style="color: var(--gray); font-size: 0.9rem;">
+          <p style="margin-bottom: 8px;"><i class="fas fa-database"></i> Data Storage: LocalStorage</p>
+          <p style="margin-bottom: 8px;"><i class="fas fa-shield-alt"></i> Authentication: Enabled</p>
+          <p><i class="fas fa-code"></i> Version: 2.0.0</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-section">
+        <h3>About Novanest Store</h3>
+        <p>Your trusted online shopping destination for quality products at unbeatable prices.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">All Products</a></li>
+          <li><a href="cart.html">Shopping Cart</a></li>
+          <li><a href="user-orders.html">My Orders</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p><i class="fas fa-map-marker-alt"></i> 123 Commerce Street, Lagos, Nigeria</p>
+        <p><i class="fas fa-phone"></i> +234 800 123 4567</p>
+        <p><i class="fas fa-envelope"></i> support@novaneststore.com</p>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2024 Novanest Store. All rights reserved. | Admin Dashboard</p>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-top" id="scrollTop">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+  <script>
+    // Tab switching
+    function switchTab(tabName) {
+      // Update tab buttons
+      document.querySelectorAll('.admin-tab').forEach(tab => {
+        tab.classList.remove('active');
+      });
+      event.target.closest('.admin-tab').classList.add('active');
+      
+      // Update tab content
+      document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.remove('active');
+      });
+      document.getElementById(tabName + '-tab').classList.add('active');
+    }
+    
+    // Features management
+    let productFeatures = [];
+    
+    function addFeature() {
+      const input = document.getElementById('featureInput');
+      const feature = input.value.trim();
+      
+      if (feature && !productFeatures.includes(feature)) {
+        productFeatures.push(feature);
+        renderFeatures();
+        input.value = '';
+      }
+    }
+    
+    function removeFeature(index) {
+      productFeatures.splice(index, 1);
+      renderFeatures();
+    }
+    
+    function renderFeatures() {
+      const container = document.getElementById('featuresList');
+      container.innerHTML = productFeatures.map((feature, index) => `
+        <span class="feature-tag">
+          ${feature}
+          <button type="button" onclick="removeFeature(${index})">
+            <i class="fas fa-times"></i>
+          </button>
+        </span>
+      `).join('');
+    }
+    
+    // Add product form submission
+    document.getElementById('addProductForm')?.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const newProduct = {
+        id: Date.now(),
+        name: document.getElementById('productName').value,
+        category: document.getElementById('productCategory').value,
+        price: parseInt(document.getElementById('productPrice').value),
+        originalPrice: parseInt(document.getElementById('productOriginalPrice').value) || null,
+        image: document.getElementById('productImage').value,
+        badge: document.getElementById('productBadge').value,
+        rating: parseFloat(document.getElementById('productRating').value) || 4.5,
+        reviews: parseInt(document.getElementById('productReviews').value) || 0,
+        description: document.getElementById('productDescription').value,
+        features: productFeatures.length > 0 ? productFeatures : ['Quality Product', 'Best Value']
+      };
+      
+      // Add to products array in localStorage
+      let customProducts = JSON.parse(localStorage.getItem('customProducts') || '[]');
+      customProducts.push(newProduct);
+      localStorage.setItem('customProducts', JSON.stringify(customProducts));
+      
+      // Reset form
+      this.reset();
+      productFeatures = [];
+      renderFeatures();
+      
+      showNotification('Product added successfully!');
+      
+      // Refresh products table
+      renderAdminProductsTable();
+    });
+    
+    // Render admin products table
+    function renderAdminProductsTable() {
+      const tbody = document.getElementById('admin-products-tbody');
+      if (!tbody) return;
+      
+      const customProducts = JSON.parse(localStorage.getItem('customProducts') || '[]');
+      const allProducts = [...products, ...customProducts];
+      
+      if (allProducts.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="text-center">No products yet</td></tr>';
+        return;
+      }
+      
+      tbody.innerHTML = allProducts.map(product => `
+        <tr>
+          <td><img src="${product.image}" alt="${product.name}"></td>
+          <td><strong>${product.name}</strong>${product.badge ? `<br><span style="color: var(--primary-color); font-size: 0.8rem;">${product.badge}</span>` : ''}</td>
+          <td>${product.category.charAt(0).toUpperCase() + product.category.slice(1)}</td>
+          <td>${formatPrice(product.price)}</td>
+          <td>
+            ${product.id > 1000000 ? `
+              <button class="btn-delete" onclick="deleteProduct(${product.id})">
+                <i class="fas fa-trash"></i> Delete
+              </button>
+            ` : '<span style="color: var(--gray); font-size: 0.85rem;">Default</span>'}
+          </td>
+        </tr>
+      `).join('');
+    }
+    
+    // Delete product
+    function deleteProduct(productId) {
+      if (confirm('Are you sure you want to delete this product?')) {
+        let customProducts = JSON.parse(localStorage.getItem('customProducts') || '[]');
+        customProducts = customProducts.filter(p => p.id !== productId);
+        localStorage.setItem('customProducts', JSON.stringify(customProducts));
+        showNotification('Product deleted successfully!');
+        renderAdminProductsTable();
+      }
+    }
+    
+    // Initialize products table on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      renderAdminProductsTable();
+    });
+  </script>
+</body>
+</html>

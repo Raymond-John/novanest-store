@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Signup - Novanest Store</title>
+  <meta name="description" content="Admin signup for Novanest Store">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-logo">Novanest<span>Store</span></div>
+    <div class="preloader-spinner"></div>
+    <p class="preloader-text">Loading...</p>
+  </div>
+
+  <!-- Auth Section -->
+  <section class="auth-section">
+    <div class="auth-container">
+      <!-- Auth Image -->
+      <div class="auth-image">
+        <i class="fas fa-user-shield"></i>
+        <h2>Create Admin Account</h2>
+        <p>Sign up to manage your store and track orders</p>
+      </div>
+      
+      <!-- Auth Form -->
+      <div class="auth-form">
+        <h2>Admin Signup</h2>
+        <p>Fill in your details to create an account</p>
+        
+        <form id="signupForm">
+          <div class="form-group">
+            <label for="adminName">Full Name</label>
+            <input type="text" id="adminName" placeholder="Enter your full name" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="adminEmail">Email Address</label>
+            <input type="email" id="adminEmail" placeholder="admin@novaneststore.com" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="adminPassword">Password</label>
+            <input type="password" id="adminPassword" placeholder="Create a password" required minlength="6">
+          </div>
+          
+          <div class="form-group">
+            <label for="adminConfirmPassword">Confirm Password</label>
+            <input type="password" id="adminConfirmPassword" placeholder="Confirm your password" required>
+          </div>
+          
+          <div style="margin-bottom: 20px;">
+            <label style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer; font-size: 0.9rem;">
+              <input type="checkbox" required style="width: auto; margin-top: 3px;">
+              <span>I agree to the <a href="#" style="color: var(--primary-color);">Terms of Service</a> and <a href="#" style="color: var(--primary-color);">Privacy Policy</a></span>
+            </label>
+          </div>
+          
+          <button type="submit" class="btn-auth">
+            <i class="fas fa-user-plus"></i> Create Account
+          </button>
+        </form>
+        
+        <div class="auth-footer">
+          <p>Already have an account? <a href="login.html">Login</a></p>
+        </div>
+        
+        <div style="margin-top: 30px; text-align: center;">
+          <a href="index.html" style="color: var(--gray); font-size: 0.9rem;">
+            <i class="fas fa-arrow-left"></i> Back to Store
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>

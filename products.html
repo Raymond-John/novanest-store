@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Products - Novanest Store</title>
+  <meta name="description" content="Browse all products at Novanest Store. Find the best deals on electronics, fashion, accessories and more!">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-logo">Novanest<span>Store</span></div>
+    <div class="preloader-spinner"></div>
+    <p class="preloader-text">Loading products...</p>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="navbar-top">
+      <a href="index.html" class="logo">
+        <i class="fas fa-shopping-bag"></i> Novanest<span>Store</span>
+      </a>
+      
+      <form class="search-bar" id="searchForm">
+        <input type="text" placeholder="Search products, brands and categories..." id="searchInput">
+        <button type="submit"><i class="fas fa-search"></i></button>
+      </form>
+      
+      <div class="nav-actions">
+        <a href="user-orders.html" class="nav-action">
+          <i class="fas fa-box"></i>
+          <span>Orders</span>
+        </a>
+        <a href="cart.html" class="nav-action">
+          <i class="fas fa-shopping-cart"></i>
+          <span>Cart</span>
+          <span class="cart-count" style="display: none;">0</span>
+        </a>
+        <a href="login.html" class="nav-action">
+          <i class="fas fa-user"></i>
+          <span>Account</span>
+        </a>
+      </div>
+      
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+    
+    <div class="navbar-bottom">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="products.html"><i class="fas fa-th-large"></i> All Products</a></li>
+        <li><a href="products.html" onclick="localStorage.setItem('selectedCategory', 'electronics')"><i class="fas fa-laptop"></i> Electronics</a></li>
+        <li><a href="products.html" onclick="localStorage.setItem('selectedCategory', 'fashion')"><i class="fas fa-tshirt"></i> Fashion</a></li>
+        <li><a href="products.html" onclick="localStorage.setItem('selectedCategory', 'accessories')"><i class="fas fa-headphones"></i> Accessories</a></li>
+        <li><a href="admin-dashboard.html"><i class="fas fa-cog"></i> Admin</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Products Section -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title" id="products-title">All Products</h2>
+      <div style="display: flex; gap: 10px;">
+        <select id="sortSelect" onchange="sortProducts(this.value)" style="padding: 10px 15px; border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+          <option value="default">Sort By</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="name">Name: A-Z</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="products-grid" id="products-grid">
+      <!-- Products will be rendered by JavaScript -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-section">
+        <h3>About Novanest Store</h3>
+        <p>Your trusted online shopping destination for quality products at unbeatable prices.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">All Products</a></li>
+          <li><a href="cart.html">Shopping Cart</a></li>
+          <li><a href="user-orders.html">My Orders</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p><i class="fas fa-map-marker-alt"></i> 123 Commerce Street, Lagos, Nigeria</p>
+        <p><i class="fas fa-phone"></i> +234 800 123 4567</p>
+        <p><i class="fas fa-envelope"></i> support@novaneststore.com</p>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2024 Novanest Store. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-top" id="scrollTop">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+  <script>
+    // Sort products function
+    function sortProducts(sortType) {
+      const productsGrid = document.getElementById('products-grid');
+      let sortedProducts = [...products];
+      
+      switch(sortType) {
+        case 'price-low':
+          sortedProducts.sort((a, b) => a.price - b.price);
+          break;
+        case 'price-high':
+          sortedProducts.sort((a, b) => b.price - a.price);
+          break;
+        case 'name':
+          sortedProducts.sort((a, b) => a.name.localeCompare(b.name));
+          break;
+      }
+      
+      renderProducts('products-grid', sortedProducts);
+    }
+  </script>
+</body>
+</html>
